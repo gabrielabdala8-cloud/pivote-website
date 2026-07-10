@@ -629,7 +629,7 @@
         </div>
       </div>
       <div>
-        <form id="contact-form">
+        <form id="contact-form" action="https://formspree.io/f/mqevrnko" method="POST">
           <div class="form-group">
             <label data-en="Your name" data-fr="Votre nom">Your name</label>
             <input type="text" name="name" data-placeholder-en="Marie Tremblay" data-placeholder-fr="Marie Tremblay" placeholder="Marie Tremblay" required />
@@ -666,7 +666,7 @@
 </section>
 
 <footer>
-  <p>© 2025 Pivote — Montréal, Québec &nbsp;·&nbsp; <a href="mailto:hello@pivote.ca">hello@pivote.ca</a></p>
+  <p>© 2025 Pivote — Montréal, Québec &nbsp;·&nbsp; <a href="mailto:hellopivote@gmail.com">hellopivote@gmail.com</a></p>
 </footer>
 
 <script>
@@ -676,11 +676,30 @@
   hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-  // Contact form
-  document.getElementById('contact-form').addEventListener('submit', function(e) {
+  // Contact form — Formspree
+  document.getElementById('contact-form').addEventListener('submit', async function(e) {
     e.preventDefault();
-    this.style.display = 'none';
-    document.getElementById('form-success').style.display = 'block';
+    const form = this;
+    const btn = form.querySelector('.btn-submit');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      } else {
+        btn.textContent = 'Error — try again';
+        btn.disabled = false;
+      }
+    } catch(err) {
+      btn.textContent = 'Error — try again';
+      btn.disabled = false;
+    }
   });
 
   // Language toggle
