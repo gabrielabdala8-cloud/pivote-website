@@ -421,6 +421,114 @@
     footer a { color: rgba(255,255,255,0.35); text-decoration: none; }
     footer a:hover { color: rgba(255,255,255,0.6); }
 
+    /* BLOG */
+    #blog { background: var(--gray-50); }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .blog-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition);
+      cursor: pointer;
+    }
+    .blog-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .blog-card-body { padding: 1.5rem; }
+    .blog-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 0.75rem;
+    }
+    .pill-education { background: var(--teal-light); color: var(--teal); }
+    .blog-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .blog-card p { font-size: 0.88rem; color: var(--gray-600); line-height: 1.6; margin-bottom: 1rem; }
+    .blog-meta { font-size: 0.78rem; color: var(--gray-400); display: flex; gap: 1rem; }
+    .blog-read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 0.75rem;
+    }
+    .blog-read-more:hover { gap: 10px; }
+
+    /* ARTICLE MODAL */
+    .article-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 200;
+      overflow-y: auto;
+      padding: 2rem 1rem;
+    }
+    .article-overlay.open { display: flex; justify-content: center; align-items: flex-start; }
+    .article-modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      padding: 3rem;
+      position: relative;
+      margin: auto;
+    }
+    .article-close {
+      position: absolute;
+      top: 1.25rem; right: 1.25rem;
+      background: var(--gray-100);
+      border: none;
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gray-600);
+      transition: background var(--transition);
+    }
+    .article-close:hover { background: var(--gray-200); }
+    .article-modal h1 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+      border: none;
+    }
+    .article-modal .article-meta { font-size: 0.82rem; color: var(--gray-400); margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-200); }
+    .article-modal h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--black); margin: 1.5rem 0 0.5rem; letter-spacing: -0.3px; border: none; }
+    .article-modal p { font-size: 0.95rem; color: var(--gray-800); line-height: 1.8; margin-bottom: 1rem; }
+    .article-modal ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+    .article-modal li { font-size: 0.95rem; color: var(--gray-800); line-height: 1.8; margin-bottom: 0.4rem; }
+    .article-cta {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .article-cta p { color: var(--accent); font-weight: 600; margin: 0; font-size: 0.95rem; }
+    .article-cta a { color: var(--accent); }
+
     /* MOBILE */
     .hamburger {
       display: none;
@@ -464,6 +572,7 @@
         <li><a href="#services" data-en="Services" data-fr="Services">Services</a></li>
         <li><a href="#how" data-en="Process" data-fr="Processus">Process</a></li>
         <li><a href="#about" data-en="About" data-fr="À propos">About</a></li>
+        <li><a href="#blog" data-en="Blog" data-fr="Blogue">Blog</a></li>
         <li><a href="#contact" class="btn-nav" data-en="Get a free audit →" data-fr="Audit gratuit →">Get a free audit →</a></li>
       </ul>
       <div class="lang-toggle">
@@ -665,6 +774,100 @@
   </div>
 </section>
 
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <p class="section-label" data-en="Insights" data-fr="Perspectives">Insights</p>
+    <h2 data-en="Data & AI tips for Quebec small business." data-fr="Conseils en données et IA pour les PME québécoises.">Data & AI tips for Quebec small business.</h2>
+    <p class="section-intro" data-en="Practical articles in plain language — no jargon, no fluff. Published every week in French and English." data-fr="Des articles pratiques en langage clair — sans jargon, sans remplissage. Publiés chaque semaine en français et en anglais.">Practical articles in plain language — no jargon, no fluff. Published every week in French and English.</p>
+    <div class="blog-grid">
+
+      <!-- ARTICLE 1 -->
+      <div class="blog-card" onclick="openArticle('article1')">
+        <div class="blog-card-body">
+          <span class="blog-pill pill-education" data-en="Education" data-fr="Éducation">Education</span>
+          <h3 data-en="5 Signs Your Montreal Business Is Flying Blind on Data" data-fr="5 signes que votre entreprise montréalaise manque de visibilité sur ses données">5 Signs Your Montreal Business Is Flying Blind on Data</h3>
+          <p data-en="Most small business owners are making major decisions based on gut feel, not numbers. Here's how to tell if that's costing you money." data-fr="La plupart des propriétaires de PME prennent de grandes décisions basées sur leur instinct, pas sur les chiffres. Voici comment savoir si ça vous coûte de l'argent.">Most small business owners are making major decisions based on gut feel, not numbers. Here's how to tell if that's costing you money.</p>
+          <div class="blog-meta">
+            <span data-en="July 2025" data-fr="Juillet 2025">July 2025</span>
+            <span data-en="5 min read" data-fr="5 min de lecture">5 min read</span>
+          </div>
+          <a class="blog-read-more" data-en="Read article →" data-fr="Lire l'article →">Read article →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE MODAL -->
+<div class="article-overlay" id="article-overlay" onclick="handleOverlayClick(event)">
+  <div class="article-modal" id="article-modal">
+    <button class="article-close" onclick="closeArticle()">✕</button>
+
+    <!-- ARTICLE 1 EN -->
+    <div id="article1-en">
+      <h1>5 Signs Your Montreal Business Is Flying Blind on Data</h1>
+      <div class="article-meta">Pivote · July 2025 · 5 min read · Education</div>
+      <p>Every week I talk to small business owners in Montreal who are working incredibly hard — long hours, real dedication — but making their most important decisions based on gut feel rather than numbers. Sometimes instinct is right. But often, it's quietly costing them money they don't even know they're losing.</p>
+      <p>Here are 5 signs your business might be flying blind on data — and what to do about each one.</p>
+
+      <h2>1. You don't know which product or service makes you the most profit</h2>
+      <p>Revenue is not profit. You might have a product that sells well but costs too much to deliver, or a service that seems small but has incredible margins. If you can't answer "what is my most profitable offering?" without sitting down to manually calculate it, you're missing one of the most valuable levers in your business.</p>
+
+      <h2>2. Your "numbers meeting" is someone pulling Excel files for an hour</h2>
+      <p>If getting a picture of how your business is doing requires someone to manually export data, copy-paste between spreadsheets, and build a report from scratch every week — that's not a reporting process. That's a warning sign. Every hour spent assembling data is an hour not spent understanding it or acting on it.</p>
+
+      <h2>3. You have data in three different places and no single view</h2>
+      <p>Sales in your POS system. Customer info in a spreadsheet. Inventory in another tool. Orders tracked in email. Sound familiar? When your data lives in silos, you can't see patterns across the business. You make decisions about one part of the business without knowing how it affects another.</p>
+
+      <h2>4. You find out about a problem after it already hurt you</h2>
+      <p>A product ran out of stock and you didn't notice until customers complained. A key client went quiet and you only realized weeks later. A cost crept up over three months and you only saw it at year-end. Reactive businesses are always one step behind. The goal of good data isn't to report on the past — it's to catch problems before they become expensive.</p>
+
+      <h2>5. Your best decisions come from your most experienced employee's memory</h2>
+      <p>Tribal knowledge is valuable — but it's fragile. When your best insight into "what works" lives in one person's head rather than in your systems, you're one resignation away from losing it. Good data systems capture what's working so the whole team can act on it, not just the person who's been there longest.</p>
+
+      <h2>What to do next</h2>
+      <p>If two or more of these signs apply to your business, the good news is: none of them require a massive investment to fix. The first step is a clear picture of where your data actually lives today — what tools you're using, what gets tracked, and what's falling through the cracks.</p>
+      <p>That's exactly what we cover in a free 30-minute data audit. No pitch, no commitment — just clarity.</p>
+      <div class="article-cta">
+        <p>Want to see what this looks like for your business? <a href="#contact" onclick="closeArticle()">Book a free 30-minute data audit at pivote.ca</a> — we'll map your data situation and point out the 1–2 biggest opportunities, at no cost.</p>
+      </div>
+    </div>
+
+    <!-- ARTICLE 1 FR -->
+    <div id="article1-fr" style="display:none">
+      <h1>5 signes que votre entreprise montréalaise manque de visibilité sur ses données</h1>
+      <div class="article-meta">Pivote · Juillet 2025 · 5 min de lecture · Éducation</div>
+      <p>Chaque semaine, je parle avec des propriétaires de petites entreprises à Montréal qui travaillent très fort — de longues heures, un vrai dévouement — mais qui prennent leurs décisions les plus importantes basées sur leur instinct plutôt que sur des chiffres. Parfois, l'instinct a raison. Mais souvent, il leur coûte de l'argent sans qu'ils s'en rendent compte.</p>
+      <p>Voici 5 signes que votre entreprise manque peut-être de visibilité sur ses données — et quoi faire dans chaque cas.</p>
+
+      <h2>1. Vous ne savez pas quel produit ou service vous rapporte le plus</h2>
+      <p>Le chiffre d'affaires n'est pas le profit. Vous avez peut-être un produit qui se vend bien mais qui coûte trop cher à livrer, ou un service qui semble modeste mais qui a d'excellentes marges. Si vous ne pouvez pas répondre à la question "quelle est mon offre la plus rentable?" sans faire un calcul manuel, vous passez à côté d'un des leviers les plus puissants de votre entreprise.</p>
+
+      <h2>2. Votre "réunion de chiffres" consiste à assembler des fichiers Excel pendant une heure</h2>
+      <p>Si avoir une vue d'ensemble de votre entreprise nécessite qu'une personne exporte manuellement des données, copie-colle entre des chiffriers et construise un rapport à partir de zéro chaque semaine — ce n'est pas un processus de reporting. C'est un signal d'alarme. Chaque heure passée à assembler des données est une heure de moins pour les comprendre et agir en conséquence.</p>
+
+      <h2>3. Vos données sont dans trois endroits différents, sans vue unique</h2>
+      <p>Les ventes dans votre système de caisse. Les infos clients dans un chiffrier. L'inventaire dans un autre outil. Les commandes suivies par courriel. Ça vous parle? Quand vos données vivent en silos, vous ne pouvez pas voir les tendances à l'échelle de l'entreprise. Vous prenez des décisions sur une partie de l'entreprise sans savoir comment elles affectent le reste.</p>
+
+      <h2>4. Vous apprenez les problèmes après qu'ils vous ont déjà coûté</h2>
+      <p>Un produit était épuisé et vous ne l'avez su que lorsque les clients se sont plaints. Un client important est devenu silencieux et vous l'avez réalisé des semaines plus tard. Un coût a augmenté pendant trois mois et vous ne l'avez vu qu'en fin d'année. Les entreprises réactives ont toujours un temps de retard. Le but des bonnes données n'est pas de rapporter le passé — c'est de détecter les problèmes avant qu'ils deviennent coûteux.</p>
+
+      <h2>5. Vos meilleures décisions viennent de la mémoire de votre employé le plus expérimenté</h2>
+      <p>Le savoir tacite est précieux — mais il est fragile. Quand votre meilleure compréhension de "ce qui fonctionne" vit dans la tête d'une personne plutôt que dans vos systèmes, vous êtes à une démission de le perdre. De bons systèmes de données capturent ce qui fonctionne pour que toute l'équipe puisse en bénéficier, pas seulement la personne qui est là depuis le plus longtemps.</p>
+
+      <h2>Quelle est la prochaine étape?</h2>
+      <p>Si deux ou plusieurs de ces signes s'appliquent à votre entreprise, la bonne nouvelle est qu'aucun d'eux ne nécessite un investissement massif pour être corrigé. La première étape est d'avoir une image claire de l'endroit où vivent vos données aujourd'hui — quels outils vous utilisez, ce qui est suivi, et ce qui passe entre les mailles.</p>
+      <p>C'est exactement ce qu'on couvre dans un audit de données gratuit de 30 minutes. Sans pitch, sans engagement — juste de la clarté.</p>
+      <div class="article-cta">
+        <p>Vous voulez voir à quoi ça ressemble pour votre entreprise? <a href="#contact" onclick="closeArticle()">Réservez un audit de données gratuit de 30 minutes sur pivote.ca</a> — on va cartographier votre situation et identifier les 1–2 plus grandes opportunités, sans frais.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 <footer>
   <p>© 2025 Pivote — Montréal, Québec &nbsp;·&nbsp; <a href="mailto:hellopivote@gmail.com">hellopivote@gmail.com</a></p>
 </footer>
@@ -702,11 +905,37 @@
     }
   });
 
+  // Blog article modal
+  let currentLang = 'en';
+  function openArticle(id) {
+    document.getElementById('article-overlay').classList.add('open');
+    document.querySelectorAll('.article-modal > div[id]').forEach(d => d.style.display = 'none');
+    const el = document.getElementById(id + '-' + currentLang);
+    if (el) el.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeArticle() {
+    document.getElementById('article-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('article-overlay')) closeArticle();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeArticle(); });
+
   // Language toggle
   function setLang(lang) {
+    currentLang = lang;
     document.documentElement.setAttribute('data-lang', lang);
     document.getElementById('btn-en').classList.toggle('active', lang === 'en');
     document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+    // Switch open article if modal is open
+    const overlay = document.getElementById('article-overlay');
+    if (overlay.classList.contains('open')) {
+      document.querySelectorAll('.article-modal > div[id]').forEach(d => {
+        d.style.display = d.id.endsWith('-' + lang) ? 'block' : 'none';
+      });
+    }
 
     document.querySelectorAll('[data-en]').forEach(el => {
       const text = el.getAttribute('data-' + lang);
